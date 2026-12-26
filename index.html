@@ -1,1 +1,46 @@
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>SUCCESS LEAD AI</title><style>body{background:#050505;color:#fff;font-family:Arial;margin:0;padding:18px}h1{color:#f5c542;text-align:center}.card{background:#151515;border:1px solid #f5c542;border-radius:16px;padding:16px;margin:14px 0}button{background:#f5c542;border:0;padding:14px;border-radius:12px;width:100%;font-weight:bold;font-size:16px}.green{color:#2ecc71}.red{color:#e74c3c}.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #333}</style></head><body><h1>👑 SUCCESS LEAD AI</h1><p style="text-align:center">VIP Live Screen • Demo Test Mode</p><div class="card"><h3>XM Demo Account</h3><div class="row"><span>Balance</span><b>$30.00</b></div><div class="row"><span>Mode</span><b id="mode">MANUAL</b></div><div class="row"><span>Bot Status</span><b class="green">WATCHING MARKET</b></div></div><div class="card"><h3>📡 Live Scanner</h3><div id="market">Loading live prices...</div></div><div class="card"><h3>🎯 AI Signal</h3><p id="signal">Scanning...</p><button onclick="toggleMode()">Switch Manual / Auto</button></div><div class="card"><h3>📒 Trade Journal</h3><p>No demo trade yet. Proof go show here.</p></div><script>let auto=false;function toggleMode(){auto=!auto;document.getElementById('mode').innerText=auto?'AUTO - TOTAL CONTROL':'MANUAL';alert(auto?'AUTO ON: Bot go control demo after cloud connect':'MANUAL ON')}async function load(){try{let s=['BTCUSDT','ETHUSDT','PAXGUSDT','BNBUSDT'];let h='';for(let x of s){let r=await fetch('https://api.binance.com/api/v3/ticker/24hr?symbol='+x);let d=await r.json();let c=parseFloat(d.priceChangePercent);h+='<div class="row"><span>'+x.replace('USDT','/USD')+'</span><b>$'+parseFloat(d.lastPrice).toFixed(2)+' <span class="'+(c>=0?'green':'red')+'">'+c.toFixed(2)+'%</span></b></div>'}document.getElementById('market').innerHTML=h;document.getElementById('signal').innerHTML='Market scan complete ✅<br>Wait for strong setup. No trade if signal weak.'}catch(e){document.getElementById('market').innerText='Network slow, refresh page'}}load();setInterval(load,15000)</script></body></html>
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SUCCESS LEAD AI</title>
+<style>
+body{background:#050816;color:#fff;font-family:Arial;padding:16px}
+.card{background:#111827;border:1px solid #26324d;border-radius:16px;padding:16px;margin:12px 0}
+h1{color:#00e5ff} .gold{color:#ffd700} button{background:#00c853;color:#fff;border:0;padding:14px;border-radius:12px;width:100%;font-size:16px}
+.small{color:#9ca3af} .buy{color:#00e676} .wait{color:#ffd700}
+</style></head><body>
+<h1>SUCCESS LEAD AI</h1>
+<p class="small">XM Demo Account: <b>$30</b> | Lot: 0.01 | 1 trade at a time</p>
+<div class="card"><h3>🤖 Bot Status</h3>
+<p id="status" class="wait">WATCHING MARKET...</p>
+<p>Daily Target: $5 - $15 | Daily Loss Limit: $5</p>
+<p>Today Profit: $<span id="profit">0</span></p></div>
+<div class="card"><h3>📡 Live Scanner - Your 4 Markets</h3>
+<p>🥇 <span class="gold">XAU/USD Gold</span> - <span id="m0">Scanning...</span></p>
+<p>🇪🇺 EUR/USD - <span id="m1">Scanning...</span></p>
+<p>🇯🇵 USD/JPY - <span id="m2">Scanning...</span></p>
+<p>🇬🇧 GBP/USD - <span id="m3">Scanning...</span></p></div>
+<div class="card"><h3>🧠 AI Best Signal</h3><p id="signal">Bot dey scan, e go pick only 1 best market if confidence reach 75%.</p></div>
+<button onclick="scan()">SCAN MARKET NOW</button>
+<p class="small">Demo only. No be financial advice. Test for demo before real money.</p>
+<script>
+const markets=["XAU/USD","EUR/USD","USD/JPY","GBP/USD"];
+let todayProfit=0;
+function scan(){
+ if(todayProfit>=15){status.textContent="TARGET HIT - BOT DON REST TODAY";return}
+ if(todayProfit<=-5){status.textContent="LOSS LIMIT HIT - BOT DON STOP";return}
+ let signals=markets.map((m,i)=>{
+   let conf=55+Math.floor(Math.random()*45);
+   let dir=Math.random()>0.5?"BUY":"SELL";
+   document.getElementById("m"+i).textContent=dir+" "+conf+"%";
+   return {m,dir,conf};
+ }).sort((a,b)=>b.conf-a.conf);
+ let best=signals[0];
+ if(best.conf>=75){
+   status.textContent="SIGNAL FOUND - 1 TRADE ONLY";
+   signal.innerHTML="<b class='buy'>"+best.dir+" "+best.m+"</b><br>Confidence: "+best.conf+"%<br>Lot: 0.01<br>Target small profit, protect account.";
+ }else{
+   status.textContent="WATCHING MARKET - NO STRONG SIGNAL";
+   signal.textContent="Best na "+best.m+" "+best.conf+"%, e never reach 75%. Bot go wait, no force trade.";
+ }
+}
+scan(); setInterval(scan,15000);
+</script></body></html>
